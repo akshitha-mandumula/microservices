@@ -1,0 +1,35 @@
+services:
+  auth-service:
+    build: ./Auth-Service/demo
+    container_name: auth-service
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mysql
+
+  product-service:
+    build: ./Product-Service/Product-Service
+    container_name: product-service
+    ports:
+      - "5002:5002"
+    depends_on:
+      - mysql
+
+  api-gateway:
+      build: ./api-gateway/api-gateway
+      container_name: api-gateway
+      ports:
+        - "5000:5000"
+      depends_on:
+        - auth-service
+        - product-service
+
+
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: sricharan@123
+      MYSQL_DATABASE: ecommerce_auth
+    ports:
+      - "3306:3306"
